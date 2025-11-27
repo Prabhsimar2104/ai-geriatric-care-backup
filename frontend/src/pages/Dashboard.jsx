@@ -50,16 +50,16 @@ function Dashboard() {
 
       <div style={styles.grid}>
         <div style={styles.card} onClick={() => navigate('/reminders')}>
-        <h3>💊 Reminders</h3>
-        <p>Medicine and activity reminders</p>
-        <button style={styles.cardButton}>Go to Reminders →</button>
+          <h3>💊 Reminders</h3>
+          <p>Medicine and activity reminders</p>
+          <button style={styles.cardButton}>Go to Reminders →</button>
         </div>
 
         <div style={styles.card} onClick={() => navigate('/chat')}>
-        <h3>💬 AI Chat</h3>
-        <p>Talk to AI assistant</p>
-        <button style={styles.cardButton}>Go to Chat →</button>
-      </div>
+          <h3>💬 AI Chat</h3>
+          <p>Talk to AI assistant</p>
+          <button style={styles.cardButton}>Go to Chat →</button>
+        </div>
 
         <div style={styles.card} onClick={() => navigate('/fall-alerts')}>
           <h3>🚨 Fall Alerts</h3>
@@ -67,6 +67,12 @@ function Dashboard() {
           <button style={styles.cardButton}>View Fall Alerts →</button>
         </div>
 
+        {/* NEW: Fall Detection live page */}
+        <div style={styles.card} onClick={() => navigate('/fall-detection')}>
+          <h3>🧍‍♂️ Fall Detection</h3>
+          <p>Real-time fall detection (camera view)</p>
+          <button style={styles.cardButton}>Open Fall Detection →</button>
+        </div>
 
         <div style={styles.card}>
           <h3>⚙️ Settings</h3>
@@ -146,7 +152,8 @@ const styles = {
     padding: '25px',
     borderRadius: '12px',
     boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-    textAlign: 'center'
+    textAlign: 'center',
+    cursor: 'pointer' // make it obvious it's clickable
   },
   comingSoon: {
     color: '#999',
@@ -171,14 +178,14 @@ const styles = {
     marginTop: '15px'
   },
   cardButton: {
-  marginTop: '10px',
-  padding: '8px 16px',
-  backgroundColor: '#007bff',
-  color: 'white',
-  border: 'none',
-  borderRadius: '6px',
-  cursor: 'pointer',
-  fontWeight: '600'
+    marginTop: '10px',
+    padding: '8px 16px',
+    backgroundColor: '#007bff',
+    color: 'white',
+    border: 'none',
+    borderRadius: '6px',
+    cursor: 'pointer',
+    fontWeight: '600'
   }
 };
 

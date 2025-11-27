@@ -11,6 +11,7 @@ import reminderRoutes from './routes/reminderRoutes.js';
 import notifyRoutes from './routes/notifyRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
 import emergencyContactRoutes from './routes/emergencyContactRoutes.js';
+import fallDetectionRoutes from './routes/fallDetectionRoutes.js';
 
 // New imports
 import { getHealthStatus } from './utils/healthCheck.js';
@@ -46,8 +47,9 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization', 'X-API-KEY']
 }));
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// allow larger request bodies (base64 images). adjust limit as needed.
+app.use(express.json({ limit: '50mb' }));            // accept up to 50MB JSON bodies
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 /* ---------------------- 🚀 PERFORMANCE MONITORING ------------------------ */
 
@@ -76,6 +78,7 @@ app.use('/api/reminders', reminderRoutes);
 app.use('/api/notify', notifyRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/emergency-contacts', emergencyContactRoutes);
+app.use('/api/fall-detection', fallDetectionRoutes);
 
 /* ---------------------- 🏠 HOME ROUTE ----------------------------------- */
 

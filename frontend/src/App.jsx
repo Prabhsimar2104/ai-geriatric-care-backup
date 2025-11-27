@@ -8,6 +8,7 @@ import Reminders from './pages/Reminders';
 import ReminderNotification from './components/ReminderNotification';
 import Chat from './pages/Chat';
 import FallAlerts from "./pages/FallAlerts";
+import FallDetectionLive from './components/FallDetectionLive';
 
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Route path="/chat" element={<Chat />} />
         <Route path="/" element={<Navigate to={isLoggedIn() ? "/dashboard" : "/login"} />} />
         <Route path="/fall-alerts" element={<FallAlerts />} />
+        <Route path="/fall-detection" element={<FallDetectionLive />} />
       </Routes>
     </Router>
   );
